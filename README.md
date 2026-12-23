@@ -2,12 +2,13 @@
 
 A first-person survival game for Windows, still in development.
 
-## [Download the latest build](https://github.com/Luke-JV/castaway-playtest/releases/latest/download/Castaway-windows.zip)
+## [Get the latest build from Releases](https://github.com/Luke-JV/castaway-playtest/releases)
 
-1. Unzip the whole file.
-2. Run `Castaway.exe`. Keep `Castaway.pck` next to it.
+1. Download **Castaway-windows.zip** from the newest release, at the top. You don't need the other files there.
+2. Unzip the whole file.
+3. Run `Castaway.exe`. Keep `Castaway.pck` next to it.
 
-Nothing needs installing, and you don't need a GitHub account. The link always gives the newest build. From then on the game updates itself: when there is a newer build, the title screen says so. If that doesn't work, download it again and replace the old folder.
+Nothing needs installing, and you don't need a GitHub account. From then on the game updates itself: when there is a newer build, the title screen says so. If that doesn't work, download it again and replace the old folder.
 
 | Key | Does | Key | Does |
 |---|---|---|---|
