@@ -7,7 +7,7 @@ A first-person survival game for Windows, still in development.
 1. Unzip the whole file.
 2. Run `Castaway.exe`. Keep `Castaway.pck` next to it.
 
-Nothing needs installing, and you don't need a GitHub account. The link always gives the newest build. To update, download it again and replace the old folder.
+Nothing needs installing, and you don't need a GitHub account. The link always gives the newest build. From then on the game updates itself: when there is a newer build, the title screen says so. If that doesn't work, download it again and replace the old folder.
 
 | Key | Does | Key | Does |
 |---|---|---|---|

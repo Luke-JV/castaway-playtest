@@ -1,6 +1,8 @@
 # The game's private repository pushes next.json to the "incoming" branch after each
 # build. It holds a link to the zip that works for a few minutes, and its checksum.
-# This puts the zip on a new release and keeps the last three.
+# This puts the zip on a new release and keeps the last three. What the game needs to update itself
+# goes beside it: its two files, a list of what they are made of, and a description that was signed
+# before it came here, so nothing in this repository can pass off another build as the real one.
 name: Publish the build
 
 on:
@@ -27,21 +29,39 @@ jobs:
         run: |
           curl -fsSL --retry 3 -o Castaway-windows.zip "$(jq -r .url next.json)"
           echo "$(jq -r .sha256 next.json)  Castaway-windows.zip" | sha256sum -c -
+          jq -e .update next.json >/dev/null || exit 0
+          jq -j .update next.json > update.json
+          jq -r .pieces next.json | base64 -d > pieces.bin
+          unzip -q -j Castaway-windows.zip Castaway/Castaway.pck Castaway/Castaway.exe
+          about() { jq -r '.data | fromjson | '"$1" update.json; }
+          echo "$(about .pck.sha256)  Castaway.pck" | sha256sum -c -
+          echo "$(about .exe.sha256)  Castaway.exe" | sha256sum -c -
+          about .tag | grep -Ex 'build-[0-9]+(-[0-9]+)?' > tag.txt
 
       # The release only becomes visible once the zip is on it, so the link never breaks
       - name: Release it
         run: |
           built=$(jq -r .built next.json)
           tag="build-$(date -u -d "$built" +%Y%m%d-%H%M%S)"
+          files=(Castaway-windows.zip)
+          if [ -s tag.txt ]; then
+            tag=$(cat tag.txt)
+            files+=(Castaway.pck Castaway.exe pieces.bin update.json)
+          fi
           {
             echo "Download **Castaway-windows.zip**, unzip it and run **Castaway.exe**. Keep Castaway.pck next to it. Nothing needs installing."
             echo
             echo "This link always gives the newest build: https://github.com/$GH_REPO/releases/latest/download/Castaway-windows.zip"
           } > notes.md
-          gh release create "$tag" Castaway-windows.zip --latest --target main \
+          gh release create "$tag" "${files[@]}" --latest --target main \
             --title "Castaway, $(date -u -d "$built" '+%-d %B %Y, %H:%M UTC')" --notes-file notes.md
 
       - name: Remove old builds
         run: |
           gh release list --limit 50 --json tagName,createdAt,publishedAt --jq 'sort_by(.publishedAt) | reverse | .[3:][].tagName' |
             while read -r old; do gh release delete "$old" --yes --cleanup-tag; done
+
+      # The branch was only a signal. Left alone, GitHub keeps suggesting a pull request for it.
+      # Not if the next build has arrived there meanwhile.
+      - name: Remove the signal
+        run: git push --force-with-lease="incoming:$GITHUB_SHA" origin :incoming || true
