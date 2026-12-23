@@ -1,0 +1,18 @@
+# Castaway playtest
+
+A first-person survival game for Windows, still in development.
+
+## [Download the latest build](https://github.com/Luke-JV/castaway-playtest/releases/latest/download/Castaway-windows.zip)
+
+1. Unzip the whole file.
+2. Run `Castaway.exe`. Keep `Castaway.pck` next to it.
+
+Nothing needs installing, and you don't need a GitHub account. The link always gives the newest build. To update, download it again and replace the old folder.
+
+| Key | Does | Key | Does |
+|---|---|---|---|
+| WASD, mouse | move and look | 1 to 9 | use a slot, or craft one more if it is empty |
+| Space / Shift | jump / run | Tab or I | bag and stats |
+| C / Ctrl | sneak / crouch | V / M | crafting / map |
+| E / F | use / eat | R / Q / X | rotate / cancel / remove a building piece |
+| Left / right mouse | main / second action | F11 / Esc | full screen / pause |
