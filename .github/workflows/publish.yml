@@ -1,6 +1,7 @@
 # The game's private repository pushes next.json to the "incoming" branch after each
 # build. It holds a link to the zip that works for a few minutes, and its checksum.
-# This puts the zip on a new release and keeps the last three. What the game needs to update itself
+# The Linux download comes the same way, under "linux", if there is one.
+# This puts them on a new release and keeps the last three. What the game needs to update itself
 # goes beside it: its two files, a list of what they are made of, and a description that was signed
 # before it came here, so nothing in this repository can pass off another build as the real one.
 name: Publish the build
@@ -29,6 +30,10 @@ jobs:
         run: |
           curl -fsSL --retry 3 -o Castaway-windows.zip "$(jq -r .url next.json)"
           echo "$(jq -r .sha256 next.json)  Castaway-windows.zip" | sha256sum -c -
+          if jq -e .linux next.json >/dev/null; then
+            curl -fsSL --retry 3 -o Castaway-linux.tar.gz "$(jq -r .linux.url next.json)"
+            echo "$(jq -r .linux.sha256 next.json)  Castaway-linux.tar.gz" | sha256sum -c -
+          fi
           jq -e .update next.json >/dev/null || exit 0
           jq -j .update next.json > update.json
           jq -r .pieces next.json | base64 -d > pieces.bin
@@ -44,6 +49,7 @@ jobs:
           built=$(jq -r .built next.json)
           tag="build-$(date -u -d "$built" +%Y%m%d-%H%M%S)"
           files=(Castaway-windows.zip)
+          [ ! -s Castaway-linux.tar.gz ] || files+=(Castaway-linux.tar.gz)
           if [ -s tag.txt ]; then
             tag=$(cat tag.txt)
             files+=(Castaway.pck Castaway.exe pieces.bin update.json)
@@ -51,6 +57,10 @@ jobs:
           {
             echo "Download **Castaway-windows.zip**, unzip it and run **Castaway.exe**. Keep Castaway.pck next to it. Nothing needs installing."
             echo
+            if [ -s Castaway-linux.tar.gz ]; then
+              echo "On Linux: download **Castaway-linux.tar.gz**, unpack it and run **Castaway.x86_64**. Keep Castaway.pck next to it."
+              echo
+            fi
             echo "This link always gives the newest build: https://github.com/$GH_REPO/releases/latest/download/Castaway-windows.zip"
           } > notes.md
           gh release create "$tag" "${files[@]}" --latest --target main \

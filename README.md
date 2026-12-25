@@ -1,6 +1,6 @@
 # Castaway playtest
 
-A first-person survival game for Windows, still in development.
+A first-person survival game for Windows and Linux, still in development.
 
 ## [Get the latest build from Releases](https://github.com/Luke-JV/castaway-playtest/releases)
 
@@ -8,7 +8,9 @@ A first-person survival game for Windows, still in development.
 2. Unzip the whole file.
 3. Run `Castaway.exe`. Keep `Castaway.pck` next to it.
 
-Nothing needs installing, and you don't need a GitHub account. From then on the game updates itself: when there is a newer build, the title screen says so. If that doesn't work, download it again and replace the old folder.
+On Linux, download **Castaway-linux.tar.gz** instead, unpack it (`tar -xzf Castaway-linux.tar.gz`) and run `Castaway.x86_64`. It needs a graphics card with Vulkan.
+
+Nothing needs installing, and you don't need a GitHub account. From then on the Windows game updates itself: when there is a newer build, the title screen says so. On Linux the title screen says so too, and opens the download page. If that doesn't work, download it again and replace the old folder.
 
 | Key | Does | Key | Does |
 |---|---|---|---|
